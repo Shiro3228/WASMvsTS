@@ -10,25 +10,26 @@ export default class Point{
         this.y = y;
     }
 
-    public to(point: Point, sx: number = 1): Vector {
-        return new Vector(
-            (point.x - this.x) * sx, 
-            (point.y - this.y) * sx
+   public to(point: Point, scale: number = 1.0): Vector {
+        const dx = point.x - this.x;
+        const dy = point.y - this.y;
+        return new Vector(dx * scale, dy * scale);
+    }
+
+    public towards(point: Point, factor: number = 0.5): Point {
+        const dx = point.x - this.x;
+        const dy = point.y - this.y;
+        return new Point(
+            this.x + dx * factor,
+            this.y + dy * factor
         );
     }
 
-    public towards(point: Point, sx: number = 1): Point {
+    public translate(vec: Vector, scale: number = 1.0): Point {
         return new Point(
-            this.x + (point.x - this.x) * sx,
-            this.y + (point.y - this.y) * sx
+            this.x + vec.dx * scale,
+            this.y + vec.dy * scale
         );
-    }
-
-    public translate(vec: Vector, sx: number = 1): Point {
-        return new Point(
-            this.x + vec.dx * sx,
-            this.y + vec.dy * sx,
-        )
     }
 
 }
