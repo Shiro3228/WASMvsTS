@@ -34,11 +34,6 @@ const featureOverlay = new VectorLayer({
   }),
 });
 
-const aviationPoint: number[][] = [];
-for(let i = 0; i < 10000; i++){
-  aviationPoint.push([0, 1000*i, -100000, 1000*i]);
-}
-
 const transformToFeature = (ls: number[][]) => {
   return new Feature({
     geometry: new MultiLineString(ls.map(e => 
@@ -53,6 +48,11 @@ const getLineStringCoordFromFunc = (fn: (e: number[]) => number[][]) => {
     .map(e => fn(e))
 }
 
+const aviationPoint: number[][] = [];
+for(let i = 0; i < 10000; i++){
+  aviationPoint.push([0, 1000*i, -100000, 1000*i]);
+}
+
 console.time("WASM");
 for(let i = 0; i < aviationPoint.length; i++){
   getSymbolWASM("140601", aviationPoint[i]);
@@ -65,3 +65,13 @@ for(let i = 0; i < aviationPoint.length; i++){
 }
 console.timeEnd("TS");
 
+// Should be same features
+// featureOverlay.getSource()?.addFeatures(
+//   getLineStringCoordFromFunc(e => getSymbolWASM("140601", e))
+//   .map(transformToFeature)
+// );
+
+// featureOverlay.getSource()?.addFeatures(
+//   getLineStringCoordFromFunc(e => getSymbolTS("140601", e))
+//   .map(transformToFeature)
+// );
